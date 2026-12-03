@@ -1137,6 +1137,13 @@ footer{padding:48px 0 32px;}
     function showAccepted(){
       showResult('ご予約が確定しました', 'ありがとうございます。<strong>ご予約が確定しました。確定メールをお送りしました。</strong>メールが届かない場合は、迷惑メールフォルダもご確認ください。当日ご連絡が必要な場合は、お電話番号へご連絡いたします。', fields);
     }
+    /* Recording could not be verified (seat-count check inconclusive)
+       although the submit navigation completed. Never claim 確定 here:
+       the confirmation email is the arbiter — it is only sent when the
+       reservation was actually recorded server-side. */
+    function showUnconfirmed(){
+      showResult('送信が完了しました', 'ありがとうございます。ご予約の送信は完了しましたが、確定の確認が取れませんでした。<strong>確定メールが届いた時点で、ご予約の確定となります。</strong>しばらく待ってもメールが届かない場合は、お手数ですが店舗情報のお電話、または Instagram からご確認ください。下のボタンで入力内容をコピーできます。', fields);
+    }
     function showRejected(res){
       if (res && res.reason === 'full'){
         showResult('満席のためお受けできませんでした', '選択日は満席になりました。別の営業日をお選びください。', fields);
@@ -1157,7 +1164,7 @@ footer{padding:48px 0 32px;}
           if (polled === true){ showAccepted(); return null; }
           return nav.then(function(){
             if (polled === false && navDone){ showRejected(null); return null; }
-            if (polled === null && navDone){ showAccepted(); return null; }
+            if (polled === null && navDone){ showUnconfirmed(); return null; }
             if (polled === false && !navDone){
               return postReservationBlind(payload).then(function(sent){
                 if (!sent){ showFailed(); return null; }
