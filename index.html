@@ -306,10 +306,11 @@ footer{padding:48px 0 32px;}
   .head-nav .hide-sp{display:block;}
   .head-nav a.to-reserve{
     font-size:15px;font-weight:600;letter-spacing:.18em;color:var(--amber);
-    border:1px solid var(--amber);padding:8px 32px;margin-left:16px;
-    transition:background .4s var(--ease),color .4s var(--ease);
+    display:inline-block;border:1px solid var(--amber);padding:8px 32px;margin-left:16px;
+    transition:background .4s var(--ease),color .4s var(--ease),transform .35s var(--ease),box-shadow .35s var(--ease);
   }
-  .head-nav a.to-reserve:hover{background:var(--amber);color:var(--bg);}
+  .head-nav a.to-reserve:hover,.head-nav a.to-reserve:focus-visible{background:var(--amber);color:var(--bg);transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.38);}
+  .head-nav a.to-reserve:active{transform:translateY(-1px);box-shadow:0 5px 14px rgba(0,0,0,.32);}
 
   /* Hero: full-bleed photograph, text block on the right axis */
   .hero-media img{aspect-ratio:auto;height:100svh;min-height:640px;object-position:50% 30%;}
