@@ -118,16 +118,20 @@ header.scrolled .head-in{border-bottom:1px solid var(--line);}
 .concept-text{font-size:17px;line-height:2.1;letter-spacing:.03em;max-width:640px;}
 
 /* ============ Story / note ============ */
-.story-card{display:block;text-decoration:none;}
-.story-card figure{aspect-ratio:16/9;overflow:hidden;}
+.concept-note{margin-top:32px;font-size:13px;line-height:1.9;letter-spacing:.04em;color:var(--ivory-dim);}
+.concept-note a{text-underline-offset:4px;transition:color .4s var(--ease);}
+.concept-note a:hover{color:var(--amber);}
+#story{scroll-margin-top:96px;}
+.story-card{display:flex;align-items:center;gap:16px;text-decoration:none;margin-top:48px;padding:24px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+.story-card figure{flex:0 0 104px;aspect-ratio:16/10;overflow:hidden;}
 .story-card figure img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease),opacity .6s var(--ease);}
 .story-card:hover figure img{transform:scale(1.025);opacity:.92;}
-.story-body{padding:32px 0 0;}
-.story-body .en{display:block;margin-bottom:16px;}
-.story-body h2{margin-bottom:16px;transition:color .4s var(--ease);}
+.story-body{min-width:0;}
+.story-body .en{display:block;margin-bottom:6px;}
+.story-body h2{font-size:18px;line-height:1.5;margin-bottom:6px;transition:color .4s var(--ease);}
 .story-card:hover h2{color:var(--amber);}
-.story-body p{color:var(--ivory-dim);max-width:640px;}
-.story-link{display:inline-block;margin-top:24px;font-size:14px;letter-spacing:.1em;border-bottom:1px solid var(--line-strong);padding-bottom:2px;transition:color .4s var(--ease),border-color .4s var(--ease);}
+.story-body p{font-size:12.5px;line-height:1.8;color:var(--ivory-dim);}
+.story-link{display:inline-block;margin-top:8px;font-size:12.5px;letter-spacing:.08em;border-bottom:1px solid var(--line-strong);padding-bottom:1px;transition:color .4s var(--ease),border-color .4s var(--ease);}
 .story-card:hover .story-link{color:var(--amber);border-color:var(--amber);}
 .story-card:focus-visible{outline:1px solid var(--amber);outline-offset:8px;}
 
@@ -318,11 +322,11 @@ footer{padding:48px 0 32px;}
   #concept .wrap{display:grid;grid-template-columns:repeat(12,1fr);gap:32px;}
   .concept-text{grid-column:3/11;font-size:20px;max-width:none;}
 
-  /* Story: note article as a quiet editorial card — photograph
-     on the left axis, title and summary on the right. */
-  .story-card{display:grid;grid-template-columns:repeat(12,1fr);gap:32px;align-items:center;}
-  .story-card figure{grid-column:1/8;aspect-ratio:16/10;}
-  .story-body{grid-column:8/13;padding:0;}
+  .concept-note{grid-column:3/11;font-size:14px;}
+  .story-card{gap:24px;padding:28px 0;}
+  .story-card figure{flex-basis:160px;}
+  .story-body h2{font-size:20px;}
+  .story-body p{font-size:13.5px;}
 
   /* Atmosphere: heading block (cols 1–4) beside the large counter
      photograph (cols 5–12, 16:10), top edges aligned. Below, two
@@ -421,24 +425,10 @@ footer{padding:48px 0 32px;}
   <section id="concept">
     <div class="wrap">
       <p class="concept-text rv">新百合ヶ丘駅から徒歩約5分。<br />金曜と土曜の夜だけ灯る、<br class="br-sp" />カウンター8席の<br class="br-pc" />小さな和ダイニングバーです。</p>
+      <p class="concept-note rv">店名の由来や、この店をどんな思いで営んでいるかは、<a href="#story">ページ下部のnote</a>でご紹介しています。</p>
     </div>
   </section>
 
-  <!-- ===== Story / note ===== -->
-  <section id="story">
-    <div class="wrap">
-      <div class="rule" aria-hidden="true" style="margin-bottom:48px;"></div>
-      <a class="story-card rv" href="https://note.com/diningbar_rico/n/n3778cceb1984" target="_blank" rel="noopener" aria-label="note記事「3分でわかるRICO」を読む">
-        <figure><img src="ogp.jpg" alt="和ダイニングバー RICOの入口看板" loading="lazy" /></figure>
-        <div class="story-body">
-          <span class="en">Story</span>
-          <h2>3分でわかるRICO</h2>
-          <p>店名「RICO」の由来と、母がつくったこの店を私たちが受け継ぐことになった理由。初めての方にも知っていただきたい、RICOのことをnoteにまとめました。</p>
-          <span class="story-link">noteで読む →</span>
-        </div>
-      </a>
-    </div>
-  </section>
 
   <!-- ===== Atmosphere ===== -->
   <section id="space">
@@ -505,7 +495,6 @@ footer{padding:48px 0 32px;}
           <div class="row"><dt>お支払い</dt><dd>現金 ／ クレジットカード ／ PayPay ／ 交通系IC</dd></div>
           <div class="row"><dt>喫煙</dt><dd>電子タバコのみ可</dd></div>
           <div class="row"><dt>Instagram</dt><dd><a href="https://www.instagram.com/rico_diningbar/" target="_blank" rel="noopener">@rico_diningbar</a></dd></div>
-          <div class="row"><dt>note</dt><dd><a href="https://note.com/diningbar_rico/n/n3778cceb1984" target="_blank" rel="noopener">3分でわかるRICO</a></dd></div>
         </dl>
         <p style="margin-top:32px;"><a class="text-link" href="https://www.google.com/maps?cid=13217145514323859964" target="_blank" rel="noopener">Googleマップで見る</a></p>
       </div>
@@ -657,14 +646,23 @@ footer{padding:48px 0 32px;}
 <footer>
   <div class="wrap">
     <nav class="index" aria-label="ページ内インデックス">
-      <a href="#story"><span class="t">お店のこと</span><span class="en">Story</span></a>
       <a href="#space"><span class="t">店内</span><span class="en">Atmosphere</span></a>
       <a href="#drinks"><span class="t">お酒</span><span class="en">Drinks</span></a>
       <a href="#food"><span class="t">お料理</span><span class="en">Food</span></a>
       <a href="#information"><span class="t">店舗情報</span><span class="en">Information</span></a>
       <a href="#calendar"><span class="t">営業カレンダー</span><span class="en">Calendar</span></a>
       <a href="#reservation"><span class="t">ご予約</span><span class="en">Reservation</span></a>
+      <a href="#story"><span class="t">お店のこと</span><span class="en">Story</span></a>
     </nav>
+    <a id="story" class="story-card rv" href="https://note.com/diningbar_rico/n/n3778cceb1984" target="_blank" rel="noopener" aria-label="note記事「3分でわかるRICO」を読む">
+      <figure><img src="ogp.jpg" alt="和ダイニングバー RICOの入口看板" loading="lazy" /></figure>
+      <div class="story-body">
+        <span class="en">Story</span>
+        <h2>3分でわかるRICO</h2>
+        <p>店名の由来と、この店を受け継ぐことになった理由をnoteにまとめました。</p>
+        <span class="story-link">noteで読む →</span>
+      </div>
+    </a>
     <div class="foot-base">
       <p class="wordmark">RICO</p>
       <p>和ダイニングバー RICO<br />
