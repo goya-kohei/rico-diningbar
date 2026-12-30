@@ -396,19 +396,118 @@ footer{padding:48px 0 32px;}
   html.js .rv{opacity:1;filter:none;}
   html.js .rule{transform:none;}
 }
+
+  /* ============ Side menu / reservation band ============ */
+  header{inset:0;pointer-events:none;}
+  header.scrolled{background:transparent;}
+  .side-menu,.reserve-band{pointer-events:auto;}
+  .side-menu{
+    position:fixed;inset:0 auto 0 0;z-index:51;width:152px;height:100dvh;
+    display:flex;flex-direction:column;align-items:center;
+    padding:36px 18px 28px;
+    background:rgba(18,11,5,.58);border-right:1px solid var(--line);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    transition:background .6s var(--ease);
+  }
+  header.scrolled .side-menu{background:rgba(18,11,5,.88);}
+  .side-menu .wordmark{font-size:24px;}
+  .side-nav{display:flex;flex-direction:column;align-items:center;gap:34px;margin:auto 0;}
+  .side-nav a{
+    position:relative;color:var(--ivory-dim);font-size:14px;line-height:1.5;
+    letter-spacing:.14em;text-align:center;text-decoration:none;padding:6px 2px;
+    transition:color .35s var(--ease),transform .35s var(--ease);
+  }
+  .side-nav a::before{
+    content:"";display:block;width:3px;height:3px;border-radius:50%;
+    margin:0 auto 12px;background:var(--amber);opacity:.75;
+  }
+  .side-nav a:hover,.side-nav a:focus-visible{color:var(--ivory);transform:translateY(-3px);}
+  .side-place{
+    margin:0;color:var(--ivory-faint);font-family:var(--garamond);
+    font-size:9px;line-height:1.6;letter-spacing:.22em;text-align:center;
+  }
+  .reserve-band{
+    position:fixed;inset:0 0 0 auto;z-index:51;width:58px;height:100dvh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;
+    color:var(--amber);text-decoration:none;
+    background:rgba(12,8,4,.72);border-left:1px solid var(--line);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    transition:background .4s var(--ease),color .4s var(--ease),box-shadow .4s var(--ease);
+  }
+  .reserve-band-label{
+    writing-mode:vertical-rl;font-size:15px;font-weight:600;
+    letter-spacing:.38em;line-height:1;
+    transition:transform .35s var(--ease);
+  }
+  .reserve-band-en{
+    writing-mode:vertical-rl;font-family:var(--garamond);font-size:10px;
+    letter-spacing:.24em;line-height:1;opacity:.72;
+    transition:transform .35s var(--ease);
+  }
+  .reserve-band:hover,.reserve-band:focus-visible{
+    background:var(--amber);color:var(--bg);
+    box-shadow:-12px 0 32px rgba(0,0,0,.38);
+  }
+  .reserve-band:hover .reserve-band-label,.reserve-band:focus-visible .reserve-band-label,
+  .reserve-band:hover .reserve-band-en,.reserve-band:focus-visible .reserve-band-en{transform:translateY(-4px);}
+  .reserve-band:active .reserve-band-label,.reserve-band:active .reserve-band-en{transform:translateY(-1px);}
+
+  @media (min-width:768px){
+    main section:not(.hero),footer{padding-left:152px;padding-right:58px;}
+    main section:not(.hero) .wrap,footer .wrap{width:min(1200px,calc(100% - 96px));}
+    section[id]{scroll-margin-top:24px;}
+    .hero-text{right:calc(58px + 5%);width:min(38%,560px);}
+  }
+
+  @media (max-width:767px){
+    .side-menu{
+      inset:0 0 auto 0;width:100%;height:auto;
+      flex-direction:row;align-items:center;gap:12px;
+      padding:12px 14px;border-right:0;border-bottom:1px solid var(--line);
+      background:rgba(18,11,5,.72);
+    }
+    header.scrolled .side-menu{background:rgba(18,11,5,.92);}
+    .side-menu .wordmark{font-size:18px;padding:4px 0;}
+    .side-nav{flex-direction:row;gap:12px;margin:0 0 0 auto;}
+    .side-nav a{font-size:11px;letter-spacing:.04em;padding:6px 0;white-space:nowrap;}
+    .side-nav a::before{display:none;}
+    .side-place{display:none;}
+    .reserve-band{
+      inset:auto 0 0 0;width:100%;height:calc(56px + env(safe-area-inset-bottom));
+      flex-direction:row;gap:14px;padding-bottom:env(safe-area-inset-bottom);
+      background:rgba(12,8,4,.92);border-left:0;border-top:1px solid var(--line);
+    }
+    .reserve-band-label{writing-mode:horizontal-tb;font-size:15px;letter-spacing:.28em;}
+    .reserve-band-en{writing-mode:horizontal-tb;}
+    footer{padding-bottom:calc(88px + env(safe-area-inset-bottom));}
+    section[id]{scroll-margin-top:72px;}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    .side-nav a,.reserve-band,.reserve-band-label,.reserve-band-en{transition:none;}
+    .side-nav a:hover,.side-nav a:focus-visible,
+    .reserve-band:hover .reserve-band-label,.reserve-band:focus-visible .reserve-band-label,
+    .reserve-band:hover .reserve-band-en,.reserve-band:focus-visible .reserve-band-en{transform:none;}
+  }
 </style>
 </head>
 <body id="top">
 
 <header id="siteHeader">
-  <div class="head-in">
+  <div class="side-menu">
     <a class="wordmark" href="#top">RICO</a>
-    <nav class="head-nav" aria-label="メインナビゲーション">
-      <a class="hide-sp" href="#information">店舗情報</a>
-      <a class="hide-sp" href="#calendar">営業カレンダー</a>
-      <a class="to-reserve" href="#reservation">ご予約</a>
+    <nav class="side-nav" aria-label="メインナビゲーション">
+      <a href="#information">店舗情報</a>
+      <a href="#calendar">営業カレンダー</a>
+      <a href="https://note.com/diningbar_rico/n/n3778cceb1984" target="_blank" rel="noopener">note</a>
+      <a href="https://www.google.com/maps?cid=13217145514323859964" target="_blank" rel="noopener">Googleマップ</a>
     </nav>
+    <p class="side-place">SHIN-YURIGAOKA</p>
   </div>
+  <a class="reserve-band" href="#reservation" aria-label="予約はこちら">
+    <span class="reserve-band-label">予約はこちら</span>
+    <span class="reserve-band-en">reservation</span>
+  </a>
 </header>
 
 <main>
