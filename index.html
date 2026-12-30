@@ -118,7 +118,8 @@ header.scrolled .head-in{border-bottom:1px solid var(--line);}
 .concept-text{font-size:17px;line-height:2.1;letter-spacing:.03em;max-width:640px;}
 
 /* ============ Story / note ============ */
-.concept-note{margin-top:32px;font-size:13px;line-height:1.9;letter-spacing:.04em;color:var(--ivory-dim);}
+#concept{padding-bottom:48px;}
+.concept-note{margin-top:24px;font-size:13px;line-height:1.9;letter-spacing:.04em;color:var(--ivory-dim);}
 .concept-note a{text-underline-offset:4px;transition:color .4s var(--ease);}
 .concept-note a:hover{color:var(--amber);}
 #story{scroll-margin-top:96px;}
@@ -319,10 +320,11 @@ footer{padding:48px 0 32px;}
 
   /* Concept: the statement sits on the inner axis (columns 3–10),
      not stretched from the container edge */
-  #concept .wrap{display:grid;grid-template-columns:repeat(12,1fr);gap:32px;}
+  #concept{padding-bottom:56px;}
+  #concept .wrap{display:grid;grid-template-columns:repeat(12,1fr);gap:20px 32px;}
   .concept-text{grid-column:3/11;font-size:20px;max-width:none;}
 
-  .concept-note{grid-column:3/11;font-size:14px;}
+  .concept-note{grid-column:3/11;margin-top:0;font-size:14px;}
   .story-card{gap:24px;padding:28px 0;}
   .story-card figure{flex-basis:160px;}
   .story-body h2{font-size:20px;}
