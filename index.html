@@ -414,7 +414,7 @@ footer{padding:48px 0 32px;}
   .side-nav{display:flex;flex-direction:column;align-items:center;gap:24px;margin:auto 0;}
   .side-nav a{
     position:relative;color:var(--ivory-dim);font-size:14px;line-height:1.5;
-    letter-spacing:.14em;text-align:center;text-decoration:none;padding:6px 2px;
+    letter-spacing:.14em;text-align:center;text-decoration:none;padding:6px 2px;white-space:nowrap;
     transition:color .35s var(--ease),transform .35s var(--ease);
   }
   .side-nav a::before{
@@ -423,6 +423,7 @@ footer{padding:48px 0 32px;}
   }
   .side-nav a:hover,.side-nav a:focus-visible{color:var(--ivory);transform:translateY(-3px);}
   .ext-mark{margin-left:4px;color:var(--amber);font-size:11px;vertical-align:super;}
+  .side-nav a[href^="https://www.google.com/maps"]{font-size:13px;letter-spacing:.06em;}
   .side-place{
     margin:0;color:var(--ivory-faint);font-family:var(--garamond);
     font-size:9px;line-height:1.6;letter-spacing:.22em;text-align:center;
