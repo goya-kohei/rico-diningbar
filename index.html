@@ -112,6 +112,11 @@ header.scrolled .head-in{border-bottom:1px solid var(--line);}
 @keyframes glow{from{opacity:.45;}to{opacity:1;}}
 .hero-text{position:absolute;left:54%;top:52%;width:46%;}
 .hero-text h1{font-size:25px;font-weight:600;line-height:1.45;letter-spacing:.06em;color:var(--ivory);}
+.hero-notice{margin-top:30px;padding:18px 20px;border:1px solid rgba(201,151,63,.45);background:rgba(18,11,5,.66);backdrop-filter:blur(6px);color:var(--ivory);font-family:'Hiragino Mincho ProN','Yu Mincho',serif;}
+.hero-notice small{display:flex;align-items:center;gap:12px;font-size:11px;letter-spacing:.4em;color:var(--amber);margin-bottom:10px;}
+.hero-notice small::after{content:'';flex:1;height:1px;background:rgba(201,151,63,.45);}
+.hero-notice strong{display:block;font-size:15px;font-weight:600;letter-spacing:.14em;line-height:1.9;}
+.hero-notice span{display:block;margin-top:6px;font-size:12px;letter-spacing:.1em;line-height:1.8;color:var(--ivory-dim);}
 .hero-sub{margin-top:16px;font-size:12px;font-weight:400;line-height:1.8;letter-spacing:.12em;color:var(--ivory-dim);}
 
 /* ============ Concept ============ */
@@ -525,6 +530,7 @@ footer{padding:48px 0 32px;}
       <div class="hero-text">
         <h1>日常に、<br />少しだけ<br />上質な時間を</h1>
         <p class="hero-sub">- 新百合ヶ丘 Dining Bar RICO</p>
+        <div class="hero-notice"><small>お知らせ</small><strong>新年は1月15日（金）から営業いたします</strong><span>年末年始はお休みをいただいております。</span></div>
       </div>
     </div>
   </section>
